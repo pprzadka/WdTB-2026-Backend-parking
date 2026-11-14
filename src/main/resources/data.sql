@@ -28,3 +28,15 @@ INSERT INTO app_user (username, email, phone_number, is_active, role, user_accou
 INSERT INTO vehicle (license_plate, brand, model, production_year, color, app_user_id) VALUES ('WA12345', 'Skoda', 'Octavia', 2020, 'Czarny', 1);
 INSERT INTO vehicle (license_plate, brand, model, production_year, color, app_user_id) VALUES ('PO98765', 'Volkswagen', 'Golf', 2018, 'Srebrny', 1);
 INSERT INTO vehicle (license_plate, brand, model, production_year, color, app_user_id) VALUES ('KR11122', 'Tesla', 'Model 3', 2023, 'Biały', 2);
+
+-- ===== LAB 03 · amenity =====
+INSERT INTO amenity (name, description, extra_fee, is_available) VALUES ('Ładowarka EV', 'Stanowisko ładowania samochodów elektrycznych 22 kW', 10.00, true);
+INSERT INTO amenity (name, description, extra_fee, is_available) VALUES ('Monitoring', 'Całodobowy monitoring wizyjny', 0.00, true);
+INSERT INTO amenity (name, description, extra_fee, is_available) VALUES ('Zadaszenie', 'Miejsca w hali lub pod wiatą', 2.00, true);
+
+-- ===== LAB 03 · parking_amenity =====   (parking_id -> parking, amenity_id -> amenity)
+INSERT INTO parking_amenity (parking_id, amenity_id) VALUES (1, 1);
+INSERT INTO parking_amenity (parking_id, amenity_id) VALUES (1, 2);
+INSERT INTO parking_amenity (parking_id, amenity_id) VALUES (1, 3);
+INSERT INTO parking_amenity (parking_id, amenity_id) VALUES (2, 2);
+INSERT INTO parking_amenity (parking_id, amenity_id) VALUES (3, 2);

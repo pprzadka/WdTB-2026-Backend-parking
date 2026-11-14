@@ -2,6 +2,8 @@ package pl.wsb.parking.parking.entity;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "parking")
@@ -26,6 +28,13 @@ public class Parking {
     @Embedded
     private Address address;
 
+    // LAB 03: wiele-do-wielu, parking ma wiele udogodnień, udogodnienie jest na wielu parkingach
+    @ManyToMany
+    @JoinTable(name = "parking_amenity",
+            joinColumns = @JoinColumn(name = "parking_id"),
+            inverseJoinColumns = @JoinColumn(name = "amenity_id"))
+    private Set<Amenity> amenities = new HashSet<>();
+
     public Parking() {}
 
     public Long getId() { return id; }
@@ -40,4 +49,5 @@ public class Parking {
     public void setIsOpen(Boolean open) { isOpen = open; }
     public Address getAddress() { return address; }
     public void setAddress(Address address) { this.address = address; }
+    public Set<Amenity> getAmenities() { return amenities; }
 }
