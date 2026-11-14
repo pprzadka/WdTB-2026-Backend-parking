@@ -1,8 +1,12 @@
 package pl.wsb.parking.parking.entity;
 
 import jakarta.persistence.*;
+import pl.wsb.parking.reservation.entity.Reservation;
+
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -35,6 +39,10 @@ public class Parking {
             inverseJoinColumns = @JoinColumn(name = "amenity_id"))
     private Set<Amenity> amenities = new HashSet<>();
 
+    // LAB 03: strona odwrotna relacji Reservation.parking
+    @OneToMany(mappedBy = "parking")
+    private List<Reservation> reservations = new ArrayList<>();
+
     public Parking() {}
 
     public Long getId() { return id; }
@@ -50,4 +58,5 @@ public class Parking {
     public Address getAddress() { return address; }
     public void setAddress(Address address) { this.address = address; }
     public Set<Amenity> getAmenities() { return amenities; }
+    public List<Reservation> getReservations() { return reservations; }
 }

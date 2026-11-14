@@ -40,3 +40,8 @@ INSERT INTO parking_amenity (parking_id, amenity_id) VALUES (1, 2);
 INSERT INTO parking_amenity (parking_id, amenity_id) VALUES (1, 3);
 INSERT INTO parking_amenity (parking_id, amenity_id) VALUES (2, 2);
 INSERT INTO parking_amenity (parking_id, amenity_id) VALUES (3, 2);
+
+-- ===== LAB 03 · reservation =====   (vehicle_id -> vehicle, parking_id -> parking)
+INSERT INTO reservation (vehicle_id, parking_id, start_time, end_time, status, total_price) VALUES (1, 1, '2026-11-20 08:00:00', '2026-11-20 16:00:00', 'CONFIRMED', 52.00);
+INSERT INTO reservation (vehicle_id, parking_id, start_time, end_time, status, total_price) VALUES (2, 2, '2026-11-21 10:00:00', '2026-11-21 12:00:00', 'NEW', 10.00);
+INSERT INTO reservation (vehicle_id, parking_id, start_time, end_time, status, total_price) VALUES (3, 1, '2026-11-22 18:00:00', '2026-11-22 21:00:00', 'CANCELLED', NULL);
