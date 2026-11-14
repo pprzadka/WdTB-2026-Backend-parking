@@ -1,6 +1,11 @@
 package pl.wsb.parking.account.entity;
 
 import jakarta.persistence.*;
+import pl.wsb.parking.account.domain.UserAccount;
+import pl.wsb.parking.vehicle.entity.Vehicle;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "app_user")
@@ -26,6 +31,15 @@ public class AppUser {
     @Column(nullable = false)
     private UserRole role;
 
+    // LAB 03: profil kierowcy/właściciela powiązany 1:1 z kontem logowania
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_account_id", unique = true)
+    private UserAccount account;
+
+    // LAB 03: strona odwrotna relacji Vehicle.owner (użytkownik ma wiele pojazdów)
+    @OneToMany(mappedBy = "owner")
+    private List<Vehicle> vehicles = new ArrayList<>();
+
     public AppUser() {}
 
     public Long getId() { return id; }
@@ -40,4 +54,7 @@ public class AppUser {
     public void setIsActive(Boolean active) { isActive = active; }
     public UserRole getRole() { return role; }
     public void setRole(UserRole role) { this.role = role; }
+    public UserAccount getAccount() { return account; }
+    public void setAccount(UserAccount account) { this.account = account; }
+    public List<Vehicle> getVehicles() { return vehicles; }
 }

@@ -19,14 +19,12 @@ INSERT INTO parking (name, capacity, hourly_rate, is_open, street, city, postal_
 INSERT INTO parking (name, capacity, hourly_rate, is_open, street, city, postal_code) VALUES ('Parking Centrum', 80, 5.00, true, 'Piotrkowska 45', 'Łódź', '90-425');
 INSERT INTO parking (name, capacity, hourly_rate, is_open, street, city, postal_code) VALUES ('Stadion Narodowy', 500, 4.00, false, 'Księcia Józefa Poniatowskiego 1', 'Warszawa', '03-901');
 
--- ===== LAB 02 · vehicle =====
-INSERT INTO vehicle (license_plate, brand, model, production_year, color) VALUES ('WA12345', 'Skoda', 'Octavia', 2020, 'Czarny');
-INSERT INTO vehicle (license_plate, brand, model, production_year, color) VALUES ('PO98765', 'Volkswagen', 'Golf', 2018, 'Srebrny');
-INSERT INTO vehicle (license_plate, brand, model, production_year, color) VALUES ('KR11122', 'Tesla', 'Model 3', 2023, 'Biały');
+-- ===== LAB 02 · app_user =====   (LAB 03: user_account_id -> 5 = Piotr, 6 = Mateusz, 7 = Grzegorz)
+INSERT INTO app_user (username, email, phone_number, is_active, role, user_account_id) VALUES ('jan_kowalski', 'jan@example.com', '500600700', true, 'DRIVER', 5);
+INSERT INTO app_user (username, email, phone_number, is_active, role, user_account_id) VALUES ('anna_nowak', 'anna@example.com', '600700800', true, 'OWNER', 6);
+INSERT INTO app_user (username, email, phone_number, is_active, role, user_account_id) VALUES ('admin_root', 'admin@parking.com', NULL, true, 'ADMIN', 7);
 
--- ===== LAB 02 · app_user =====
-INSERT INTO app_user (username, email, phone_number, is_active, role) VALUES ('jan_kowalski', 'jan@example.com', '500600700', true, 'DRIVER');
-INSERT INTO app_user (username, email, phone_number, is_active, role) VALUES ('anna_nowak', 'anna@example.com', '600700800', true, 'OWNER');
-INSERT INTO app_user (username, email, phone_number, is_active, role) VALUES ('admin_root', 'admin@parking.com', NULL, true, 'ADMIN');
-
-
+-- ===== LAB 02 · vehicle =====   (LAB 03: app_user_id -> właściciel z sekcji app_user)
+INSERT INTO vehicle (license_plate, brand, model, production_year, color, app_user_id) VALUES ('WA12345', 'Skoda', 'Octavia', 2020, 'Czarny', 1);
+INSERT INTO vehicle (license_plate, brand, model, production_year, color, app_user_id) VALUES ('PO98765', 'Volkswagen', 'Golf', 2018, 'Srebrny', 1);
+INSERT INTO vehicle (license_plate, brand, model, production_year, color, app_user_id) VALUES ('KR11122', 'Tesla', 'Model 3', 2023, 'Biały', 2);

@@ -1,6 +1,7 @@
 package pl.wsb.parking.vehicle.entity;
 
 import jakarta.persistence.*;
+import pl.wsb.parking.account.entity.AppUser;
 
 @Entity
 @Table(name = "vehicle")
@@ -25,6 +26,11 @@ public class Vehicle {
     @Column(length = 30)
     private String color;
 
+    // LAB 03: wiele pojazdów należy do jednego użytkownika
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "app_user_id", nullable = false)
+    private AppUser owner;
+
     public Vehicle() {}
 
     public Long getId() { return id; }
@@ -39,4 +45,6 @@ public class Vehicle {
     public void setProductionYear(Integer productionYear) { this.productionYear = productionYear; }
     public String getColor() { return color; }
     public void setColor(String color) { this.color = color; }
+    public AppUser getOwner() { return owner; }
+    public void setOwner(AppUser owner) { this.owner = owner; }
 }
