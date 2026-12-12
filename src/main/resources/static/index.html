@@ -60,6 +60,8 @@
       <li><b>LAB 01:</b> Zmieniono nazwe projektu, dodano konta wszystkich osob z grupy, edytowano stronę "wizytówkę" projektu, określono najważniejsze funkcje projektowanej aplikacji. </li>
       <li><b>LAB 02:</b> Encje Parking (z adresem @Embeddable), Vehicle i AppUser (rola jako enum) oraz dane startowe w data.sql.</li>
       <li><b>LAB 03:</b> Relacje między tabelami: pojazd należy do użytkownika (@ManyToOne / @OneToMany), użytkownik ma konto (@OneToOne do UserAccount), nowe tabele Reservation (pojazd + parking) i Amenity z tabelą łączącą parking_amenity (@ManyToMany), LAZY na relacjach, ReservationRepository z zapytaniami przez relację, diagram w SCHEMAT.md.</li>
+      <li><b>LAB 04:</b> Zapytania inwestora: P1 pojazdy użytkownika od najnowszego rocznika, P2 parkingi z rezerwacjami w okresie (@Query z JOIN), P3 liczba rezerwacji i przychód na parking (GROUP BY), testy @DataJpaTest.</li>
+      <li><b>LAB 05:</b> REST API (serwis + kontroler + DTO): rezerwacje <code>GET/POST /api/reservations</code>, parkingi <code>GET/POST /api/parkings</code>, <code>GET /api/parkings/{id}</code>, raport <code>GET /api/parkings/revenue</code>, pojazdy <code>GET /api/vehicles/search?owner=…</code>, <code>POST /api/vehicles</code>, <code>DELETE /api/vehicles/{id}</code>; wspólna obsługa błędów ApiErrors (404, 409 jako ProblemDetail).</li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>
