@@ -20,4 +20,7 @@ public interface ParkingRepository extends JpaRepository<Parking, Long> {
             order by p.name
             """)
     List<Parking> withReservationsStartingBetween(@Param("from") LocalDateTime from, @Param("to") LocalDateTime to);
+
+    // LAB 05: reguła przy dodawaniu parkingu, nazwa nie może się powtarzać
+    boolean existsByNameIgnoreCase(String name);
 }
