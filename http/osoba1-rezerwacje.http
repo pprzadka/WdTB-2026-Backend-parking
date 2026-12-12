@@ -1,0 +1,32 @@
+### LAB 05 · osoba 1 · lista rezerwacji (200)
+GET http://localhost:8080/api/reservations
+
+### dodanie rezerwacji (201 + Location)
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{ "vehicleId": 1, "parkingId": 1, "startTime": "2027-03-10T08:00:00", "endTime": "2027-03-10T10:30:00" }
+
+### zamknięty parking (Stadion Narodowy, id 3) → 409
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{ "vehicleId": 1, "parkingId": 3, "startTime": "2027-03-10T08:00:00", "endTime": "2027-03-10T10:00:00" }
+
+### koniec przed początkiem → 409
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{ "vehicleId": 1, "parkingId": 1, "startTime": "2027-03-10T10:00:00", "endTime": "2027-03-10T08:00:00" }
+
+### nieistniejący pojazd → 404
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{ "vehicleId": 99, "parkingId": 1, "startTime": "2027-03-10T08:00:00", "endTime": "2027-03-10T10:00:00" }
+
+### złe dane (brak parkingId, data w przeszłości) → 400
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{ "vehicleId": 1, "startTime": "2020-01-01T08:00:00", "endTime": "2027-03-10T10:00:00" }
