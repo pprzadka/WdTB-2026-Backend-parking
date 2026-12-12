@@ -1,0 +1,29 @@
+### LAB 05 jeden parking (200)
+GET http://localhost:8080/api/parkings/1
+
+### nieistniejący parking → 404
+GET http://localhost:8080/api/parkings/99
+
+### raport P3: rezerwacje i przychód na parking (200)
+GET http://localhost:8080/api/parkings/revenue
+
+### dodanie parkingu (201 + Location)
+POST http://localhost:8080/api/parkings
+Content-Type: application/json
+
+{ "name": "Dworzec Główny", "capacity": 120, "hourlyRate": 7.00, "open": true,
+  "street": "Piłsudskiego 105", "city": "Wrocław", "postalCode": "50-085" }
+
+### ta sama nazwa drugi raz → 409
+POST http://localhost:8080/api/parkings
+Content-Type: application/json
+
+{ "name": "Galeria Mokotów", "capacity": 10, "hourlyRate": 5.00, "open": true,
+  "street": "Wołoska 12", "city": "Warszawa", "postalCode": "02-675" }
+
+### złe dane (pusta nazwa, ujemna pojemność, zły kod) → 400
+POST http://localhost:8080/api/parkings
+Content-Type: application/json
+
+{ "name": "", "capacity": -5, "hourlyRate": 5.00, "open": true,
+  "street": "X", "city": "Y", "postalCode": "12345" }
